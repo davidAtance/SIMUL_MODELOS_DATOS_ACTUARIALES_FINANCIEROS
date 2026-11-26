@@ -16,11 +16,11 @@ Contenido de la asignatura de Simulación y modelos para el análisis de datos a
 - Métodos de selección de variables (Forward Stepwise y Backward Stepwise).
 - Preprocesamiento de datos: exploración, visualización, limpieza y transformaciones.
 
-**Tema 3:** Regularización y Dispersión (1 semana):
+**Tema 3:** Regularización y Dispersión (2 semana):
 - Técnicas de regularización Ridge, LASSO y Elastic-Net.
 - Criterios de selección entre modelos regularizados.
 
-**Tema 4**: Modelos GLM de Respuesta Binaria (2 semanas):
+**Tema 4**: Modelos GLM de Respuesta Binaria (1 semanas):
 - Modelos según función de enlace (logit, probit, clog-log).
 - Medidas de ajuste (Curva ROC / AUC) y ejemplos en seguros.
 
@@ -38,4 +38,7 @@ Contenido de la asignatura de Simulación y modelos para el análisis de datos a
 
 **Tema 8:** Introducción al Machine Learning para Seguros (2 semanas):
 - Fundamentos de modelos algorítmicos (árboles de decisión, Random Forest, Boosting, etc.)
+
+Material desarrollado por David Atance del Olmo, cualquier duda o pregunta me podéis contactar a través de: 
+david.atance@uah.es 
 
