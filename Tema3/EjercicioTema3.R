@@ -92,6 +92,31 @@ f_loglik_ridge <- function(params, x, y, lambda) {
 #a) el lambda que mejores resultados da fuera de muestra. 
 #b) Compare los resultados de los coeficientes del modelo del apartado 2,3 con este. 
 #c) compare el MAPE de dentro y fuera de muestra del modelo ridge, lasso y OLS. 
+f_loglik_lasso <- function(params, x, y, lambda) {
+  x <- as.matrix(x)
+  p <- ncol(x)
+  
+  betas <- params[1:p]
+  sigma <- params[p+1]
+  
+  # Control para evitar valores no válidos de la desviación típica
+  if (sigma <= 0) return(1e10)
+  
+  # Centrado idéntico a f_sse_ridge_1var
+  x_c <- scale(x, center = TRUE, scale = TRUE)
+  y_c <- y - mean(y)
+  mu <- x_c %*% betas
+  
+  # 1. Log-Verosimilitud Negativa Gaussiana pura (sin penalizar)
+  # -log L = (n/2)*log(2*pi*sigma^2) + SSE / (2*sigma^2)
+  nll <- -sum(dnorm(y_c, mean = mu, sd = sigma, log = TRUE))
+  
+  # 2. Penalización Ridge L2 sobre beta1 escalada por la varianza sigma^2
+  penalizacion <- (lambda / (2 * sigma^2)) * sum(abs(betas))
+  
+  return(nll + penalizacion)
+}
+
 
 
 #APARTADO 5) Ahora utilizando la función que teníamos generada antes de Elastic-Net
@@ -103,3 +128,28 @@ alpha <- c(0,0.25,0.5,0.75,1)
 #b) Compare los resultados de los coeficientes del modelo del apartado 2,3,4 con este. 
 #c) compare el MAPE de dentro y fuera de muestra del modelo Elastic-Net, ridge, lasso y OLS. 
 #d) Cuál de las tres alternativas eligiría y porqué?. 
+
+f_loglik_elasticnet <- function(params, x, y, lambda, alpha) {
+  x <- as.matrix(x)
+  p <- ncol(x)
+  
+  betas <- params[1:p]
+  sigma <- params[p+1]
+  
+  # Control para evitar valores no válidos de la desviación típica
+  if (sigma <= 0) return(1e10)
+  
+  # Centrado idéntico a f_sse_ridge_1var
+  x_c <- scale(x, center = TRUE, scale = TRUE)
+  y_c <- y - mean(y)
+  mu <- x_c %*% betas
+  
+  # 1. Log-Verosimilitud Negativa Gaussiana pura (sin penalizar)
+  # -log L = (n/2)*log(2*pi*sigma^2) + SSE / (2*sigma^2)
+  nll <- -sum(dnorm(y_c, mean = mu, sd = sigma, log = TRUE))
+  
+  # 2. Penalización Elastic-Net L2 sobre beta1 escalada por la varianza sigma^2
+  penalizacion <- (lambda/(2*sigma^2))*(alpha * sum(abs(betas)) + 
+                                          (1-alpha) * sum(betas^2))
+  return(nll + penalizacion)
+}
